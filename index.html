@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anand Bhawan · Authentic Udupi Cloud Kitchen</title>
+  <meta name="description" content="Anand Bhawan — authentic South Indian Udupi cloud kitchen. Idli, dosa, sambar, vada and milkshakes, freshly made. Now in Sainikpuri, Hyderabad. Coming soon to Ahmedabad." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js via import map (ES modules) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ===== Loader ===== -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-plate">
+        <span class="steam s1"></span>
+        <span class="steam s2"></span>
+        <span class="steam s3"></span>
+      </div>
+      <p class="loader-text">Anand Bhawan</p>
+      <p class="loader-sub">warming up the tava…</p>
+    </div>
+  </div>
+
+  <!-- ===== Custom cursor ===== -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- ===== Navbar ===== -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="brand">
+      <span class="brand-mark">अ</span>
+      <span class="brand-name">Anand Bhawan</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#locations">Locations</a>
+      <a href="#order">Order</a>
+    </nav>
+    <a href="#order" class="btn btn-order nav-cta">Order Now</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-kicker reveal">· Udupi Cloud Kitchen ·</p>
+      <h1 class="hero-title">
+        <span class="reveal">Anand</span>
+        <span class="reveal accent">Bhawan</span>
+      </h1>
+      <p class="hero-sub reveal">Authentic South Indian tiffin, served the Udupi way —
+        soft idlis, crisp dosas, slow-simmered sambar &amp; thick milkshakes,
+        freshly made and delivered hot.</p>
+      <div class="hero-actions reveal">
+        <a href="#menu" class="btn btn-primary">Explore the 3D Menu</a>
+        <a href="#order" class="btn btn-ghost">Order Now</a>
+      </div>
+      <div class="hero-tags reveal">
+        <span>🌿 100% Vegetarian</span>
+        <span>🔥 Made fresh to order</span>
+        <span>📍 Sainikpuri, Hyderabad</span>
+      </div>
+    </div>
+    <div class="scroll-hint reveal">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-kicker reveal">Our Story</p>
+        <h2 class="section-title reveal">From the coastal kitchens of <span class="accent">Udupi</span>,
+          straight to your doorstep.</h2>
+        <p class="reveal">Anand Bhawan began with a simple idea — that a perfect plate of idli-vada
+          and a fragrant filter coffee should never be more than a tap away. We cook in small
+          batches, grind our own batter, and temper every sambar with care.</p>
+        <p class="reveal">Today we run a cloud kitchen out of <strong>Sainikpuri, Hyderabad</strong>,
+          and in the next six months we're bringing the same flavours to a brand-new kitchen
+          in <strong>Ahmedabad</strong>.</p>
+        <div class="stats reveal">
+          <div class="stat"><span class="stat-num" data-count="40">0</span><span class="stat-label">Dishes</span></div>
+          <div class="stat"><span class="stat-num" data-count="100">0</span><span class="stat-label">% Veg</span></div>
+          <div class="stat"><span class="stat-num" data-count="6">0</span><span class="stat-label">Months to Ahmedabad</span></div>
+        </div>
+      </div>
+      <div class="about-cards">
+        <div class="feature-card reveal"><span class="fc-emoji">🌾</span><h3>Stone-ground batter</h3><p>Fermented overnight for that signature airy idli and crisp dosa.</p></div>
+        <div class="feature-card reveal"><span class="fc-emoji">🥥</span><h3>Fresh coconut chutney</h3><p>Ground every morning — never from a packet.</p></div>
+        <div class="feature-card reveal"><span class="fc-emoji">☕</span><h3>Authentic filter coffee</h3><p>Decoction-brewed and frothed in a steel tumbler.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Menu (3D interactive) ===== -->
+  <section class="menu" id="menu">
+    <div class="menu-head">
+      <p class="section-kicker reveal">Interactive Menu</p>
+      <h2 class="section-title reveal">Spin it. Crave it. <span class="accent">Order it.</span></h2>
+      <p class="menu-sub reveal">Tap any dish to spin it in 3D. Drag to rotate, scroll to zoom.</p>
+    </div>
+
+    <div class="menu-stage">
+      <div class="menu-viewer">
+        <canvas id="dishCanvas"></canvas>
+        <div class="viewer-info">
+          <h3 id="dishName">Idli</h3>
+          <p id="dishDesc">Steamed rice-and-lentil cakes, soft as clouds.</p>
+          <div class="viewer-meta">
+            <span class="dish-price" id="dishPrice">₹60</span>
+            <span class="dish-tag" id="dishTag">Steamed · Tiffin</span>
+          </div>
+          <p class="viewer-hint">↻ drag to rotate · scroll to zoom</p>
+        </div>
+      </div>
+
+      <div class="menu-list">
+        <div class="menu-cats" id="menuCats"></div>
+        <div class="menu-items" id="menuItems"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Locations ===== -->
+  <section class="locations" id="locations">
+    <p class="section-kicker reveal">Where to find us</p>
+    <h2 class="section-title reveal">One kitchen open. <span class="accent">One on the way.</span></h2>
+    <div class="loc-grid">
+      <div class="loc-card live reveal">
+        <span class="loc-badge live-badge">● Now Serving</span>
+        <h3>Sainikpuri, Hyderabad</h3>
+        <p>Our flagship cloud kitchen. Delivering hot tiffin across Sainikpuri, ECIL,
+          AS Rao Nagar &amp; nearby.</p>
+        <p class="loc-hours">Open daily · 7:00 AM – 10:30 PM</p>
+        <a href="#order" class="btn btn-primary small">Order from here</a>
+      </div>
+      <div class="loc-card soon reveal">
+        <span class="loc-badge soon-badge">◷ Coming Soon</span>
+        <h3>Ahmedabad</h3>
+        <p>Opening in approximately <strong>6 months</strong>. The same Udupi flavours,
+          a brand-new kitchen for Gujarat.</p>
+        <div class="countdown" id="countdown"></div>
+        <a href="#order" class="btn btn-ghost small">Join the waitlist</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Order / Contact ===== -->
+  <section class="order" id="order">
+    <div class="order-inner">
+      <div class="order-text">
+        <p class="section-kicker reveal">Order &amp; Reservations</p>
+        <h2 class="section-title reveal">Hungry already? <span class="accent">Let's fix that.</span></h2>
+        <p class="reveal">Place an order, ask about catering, or join the Ahmedabad waitlist.
+          We'll get back to you fast.</p>
+        <ul class="order-contacts reveal">
+          <li><span>📞</span> <a href="tel:+910000000000">+91 00000 00000</a></li>
+          <li><span>✉️</span> <a href="mailto:hello@anandbhawan.in">hello@anandbhawan.in</a></li>
+          <li><span>📍</span> Sainikpuri, Secunderabad, Hyderabad — 500094</li>
+        </ul>
+      </div>
+      <form class="order-form reveal" id="orderForm">
+        <div class="field"><label>Name</label><input type="text" name="name" placeholder="Your name" required /></div>
+        <div class="field"><label>Phone</label><input type="tel" name="phone" placeholder="+91…" required /></div>
+        <div class="field"><label>City</label>
+          <select name="city">
+            <option>Hyderabad (Sainikpuri)</option>
+            <option>Ahmedabad (Waitlist)</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>What would you like?</label>
+          <textarea name="order" rows="3" placeholder="2 plate idli, 1 masala dosa, 1 mango milkshake…"></textarea></div>
+        <button type="submit" class="btn btn-primary full">Send Order Request</button>
+        <p class="form-note" id="formNote"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-mark">अ</span>
+      <div>
+        <strong>Anand Bhawan</strong>
+        <p>Authentic Udupi Cloud Kitchen</p>
+      </div>
+    </div>
+    <p class="footer-copy">© <span id="year"></span> Anand Bhawan · Made with 🌿 in Hyderabad · Coming soon to Ahmedabad</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
